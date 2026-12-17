@@ -580,18 +580,18 @@
       <h3>Classificação dos Níveis de Risco</h3>
       <div class="matriz">
         <div class="matriz-cell matriz-label">Prob. \ Imp.</div>
-        <div class="matriz-cell matriz-header">Baixo</div>
-        <div class="matriz-cell matriz-header">Médio</div>
-        <div class="matriz-cell matriz-header">Alto</div>
-        <div class="matriz-cell matriz-label">Alta</div>
+        <div class="matriz-cell matriz-header">1 - Baixo</div>
+        <div class="matriz-cell matriz-header">2 - Médio</div>
+        <div class="matriz-cell matriz-header">3 - Alto</div>
+        <div class="matriz-cell matriz-label">3 - Alta</div>
         <div class="matriz-cell level-3">3 - Moderado</div>
         <div class="matriz-cell level-6">6 - Crítico</div>
         <div class="matriz-cell level-9">9 - Crítico</div>
-        <div class="matriz-cell matriz-label">Média</div>
+        <div class="matriz-cell matriz-label">2 - Média</div>
         <div class="matriz-cell level-2">2 - Aceitável</div>
         <div class="matriz-cell level-4">4 - Moderado</div>
         <div class="matriz-cell level-6">6 - Crítico</div>
-        <div class="matriz-cell matriz-label">Baixa</div>
+        <div class="matriz-cell matriz-label">1 - Baixa</div>
         <div class="matriz-cell level-1">1 - Aceitável</div>
         <div class="matriz-cell level-2">2 - Aceitável</div>
         <div class="matriz-cell level-3">3 - Moderado</div>
@@ -674,12 +674,12 @@
             <div><label>Temperatura (°C)</label><input type="number" id="v-temp" step="0.1" placeholder="Ex: 24.5"></div>
           </div>
           <div class="form-row">
-            <div><label>Estado dos Cabos</label>
+            <div><label>Estado</label>
               <select id="v-cabos">
                 <option>OK</option><option>Desgastado</option><option>DANIFICADO</option>
               </select>
             </div>
-            <div><label>Data *</label><input type="date" id="v-data" required></div>
+            <div><label>Data *</label><input type="date" id="v-data" required min="2026-01-01" max="2079-12-31"></div>
           </div>
           <div><label>Observações</label><textarea id="v-obs" placeholder="Notas adicionais..."></textarea></div>
           <button type="submit" class="btn">Registar Verificação</button>
@@ -699,7 +699,7 @@
       <h3>📝 Histórico de Verificações</h3>
       <div style="overflow-x: auto;">
         <table id="tabela-verif">
-          <thead><tr><th>Data</th><th>Equipamento</th><th>Área</th><th>Temp.</th><th>Cabos</th><th>Responsável</th><th>Obs.</th><th>Ações</th></tr></thead>
+          <thead><tr><th>Data</th><th>Equipamento</th><th>Área</th><th>Temp.</th><th>Estado</th><th>Responsável</th><th>Obs.</th><th>Ações</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -721,10 +721,10 @@
             <div><label>Tipo de Alerta *</label>
               <select id="a-tipo" required>
                 <option value="">Selecionar...</option>
-                <option>TEMPERATURA_ELEVADA</option><option>CABOS_DANIFICADOS</option>
-                <option>RUIDO_EXCESSIVO</option><option>ILUMINACAO_INADEQUADA</option>
-                <option>EQUIPAMENTO_AVARIADO</option><option>VIA_EVACUACAO_OBSTRUIDA</option>
-                <option>FALTA_HIGIENE</option><option>OUTRO</option>
+                <option>TEMPERATURA ELEVADA</option><option>DANIFICADO</option>
+                <option>RUIDO EXCESSIVO</option><option>ILUMINACAO INADEQUADA</option>
+                <option>EQUIPAMENTO AVARIADO</option><option>VIA EVACUACAO OBSTRUIDA</option>
+                <option>FALTA HIGIENE</option><option>OUTRO</option>
               </select>
             </div>
             <div><label>Prioridade *</label>
@@ -738,7 +738,7 @@
             <div><label>Equipamento / Local *</label><input type="text" id="a-equip" required placeholder="Ex: Servidor Principal"></div>
             <div><label>Área *</label><select id="a-area" required><option value="">Selecionar...</option></select></div>
           </div>
-          <div><label>Descrição / Valor *</label><input type="text" id="a-valor" required placeholder="Ex: 38°C, Cabo danificado..."></div>
+          <div><label>Descrição / Valor *</label><input type="text" id="a-valor" required placeholder="Ex: 38°C, Equipamento danificado..."></div>
           <button type="submit" class="btn btn-warning">🔔 Adicionar Alerta</button>
         </form>
       </div>
@@ -833,7 +833,7 @@ const DEFAULT_STATE = {
       { id: 3, nome: "Incêndio por curto-circuito", prob: "Baixa", imp: "Alto" },
       { id: 4, nome: "Exposição a ruído de ventiladores", prob: "Alta", imp: "Baixo" }
     ]},
-    { id: 2, nome: "Salas de Aula", tipo: "Letiva", desc: "Salas com computadores, projetores, quadros interativos e mobiliário", riscos: [
+    { id: 2, nome: "Salas de Aula (1-23)", tipo: "Letiva", desc: "Salas com computadores, projetores, quadros interativos e mobiliário", riscos: [
       { id: 5, nome: "Queda por cabos soltos no chão", prob: "Média", imp: "Médio" },
       { id: 6, nome: "Risco ergonómico (postura incorreta)", prob: "Alta", imp: "Médio" },
       { id: 7, nome: "Sobrecarga de tomadas elétricas", prob: "Média", imp: "Médio" },
@@ -1664,7 +1664,7 @@ window.editarVerificacao = function(id) {
         <div><label>Temperatura (°C)</label><input type="number" id="edit-v-temp" step="0.1" value="${verif.temperatura ?? ''}"></div>
       </div>
       <div class="form-row">
-        <div><label>Estado dos Cabos</label>
+        <div><label>Estado</label>
           <select id="edit-v-cabos">
             <option ${verif.cabos==='OK'?'selected':''}>OK</option>
             <option ${verif.cabos==='Desgastado'?'selected':''}>Desgastado</option>
@@ -1710,7 +1710,7 @@ window.apagarVerificacao = function(id) {
 function verificarAlertas(eq) {
   if (!eq.verificacoes.length) return;
   const ultima = eq.verificacoes[eq.verificacoes.length - 1];
-  if (ultima.temperatura && ultima.temperatura > 30) {
+  if (ultima.temperatura && ultima.temperatura > 80) {
     state.alertas.push({
       id: state.nextIds.alerta++,
       tipo: 'TEMPERATURA_ELEVADA',
@@ -1724,9 +1724,9 @@ function verificarAlertas(eq) {
   if (ultima.cabos === 'DANIFICADO') {
     state.alertas.push({
       id: state.nextIds.alerta++,
-      tipo: 'CABOS_DANIFICADOS',
+      tipo: 'DANIFICADO',
       equipamento: eq.nome, area: eq.area,
-      valor: 'Cabos comprometidos',
+      valor: 'equipamentos comprometidos',
       prioridade: 'CRÍTICA',
       data: new Date().toISOString(),
       automatico: true
@@ -1782,7 +1782,7 @@ window.editarAlerta = function(id) {
       <div class="form-row">
         <div><label>Tipo *</label>
           <select id="edit-a-tipo" required>
-            ${['TEMPERATURA_ELEVADA','CABOS_DANIFICADOS','RUIDO_EXCESSIVO','ILUMINACAO_INADEQUADA','EQUIPAMENTO_AVARIADO','VIA_EVACUACAO_OBSTRUIDA','FALTA_HIGIENE','OUTRO']
+            ${['TEMPERATURA ELEVADA','DANIFICADO','RUIDO EXCESSIVO','ILUMINACAO INADEQUADA','EQUIPAMENTO AVARIADO','VIA EVACUACAO OBSTRUIDA','FALTA HIGIENE','OUTRO']
               .map(t => `<option ${t===alerta.tipo?'selected':''}>${t}</option>`).join('')}
           </select>
         </div>
@@ -2146,7 +2146,7 @@ function executarTestes() {
   eq2.verificacoes.push(verif2);
   state.verificacoes.push(verif2);
   verificarAlertas(eq2);
-  const alertCabos = state.alertas.find(a => a.tipo === 'CABOS_DANIFICADOS' && a.equipamento === 'PC Teste');
+  const alertCabos = state.alertas.find(a => a.tipo === 'DANIFICADO' && a.equipamento === 'PC Teste');
   if (alertCabos) {
     log(`Alerta gerado: ${alertCabos.tipo} - Prioridade ${alertCabos.prioridade}`, 'pass');
   } else {
